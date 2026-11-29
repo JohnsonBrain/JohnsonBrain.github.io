@@ -32,7 +32,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html LICENSE .nojekyll _site/
-          cp -R static _site/static
+          cp -R media _site/media
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
