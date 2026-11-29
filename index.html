@@ -1,404 +1,292 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AI智能客服定制</title>
-    <style>
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #f9f9f9;
-            color: #333;
-            line-height: 1.7;
-        }
-
-        .container {
-            width: 85%;
-            max-width: 1200px; /* 限制最大宽度 */
-            margin: auto;
-            overflow: hidden;
-        }
-
-        header {
-            background: linear-gradient(to right, #4CAF50, #8BC34A); /* 渐变色背景 */
-            color: white;
-            padding: 50px 0;
-            text-align: center;
-        }
-
-        header h1 {
-            margin: 0;
-            font-size: 3em;
-            font-weight: 700; /* 更粗的字体 */
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3); /* 阴影效果 */
-        }
-
-        header p {
-            font-size: 1.2em;
-            margin-top: 15px;
-            opacity: 0.8;
-        }
-
-        section#main {
-            padding: 60px 0;
-            text-align: center;
-        }
-
-        section#main h2 {
-            font-size: 2.8em;
-            margin-bottom: 30px;
-            color: #4CAF50; /* 主题色 */
-            font-weight: 600;
-        }
-
-        section#main p {
-            font-size: 1.3em;
-            margin-bottom: 40px;
-            color: #555;
-        }
-
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* 自适应列数 */
-            gap: 30px;
-            margin-top: 40px;
-        }
-
-        .feature {
-            background: #fff;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-            text-align: left;
-            transition: transform 0.3s ease; /* 添加过渡效果 */
-        }
-
-        .feature:hover {
-            transform: translateY(-5px); /* 悬停时上移 */
-        }
-
-        .feature h3 {
-            color: #4CAF50;
-            margin-bottom: 15px;
-            font-size: 1.6em;
-        }
-
-        .feature p {
-            font-size: 1.1em;
-            color: #666;
-        }
-
-        .contact-info {
-            margin-top: 60px;
-            text-align: center;
-        }
-
-        .contact-info p {
-            font-size: 1.3em;
-            margin-bottom: 20px;
-        }
-
-        .contact-info a {
-            display: inline-block;
-            margin: 15px;
-            padding: 15px 30px;
-            background-color: #4CAF50;
-            color: white;
-            text-decoration: none;
-            border-radius: 8px;
-            font-size: 1.1em;
-            transition: background-color 0.3s ease;
-        }
-
-        .contact-info a:hover {
-            background-color: #388E3C; /* 更深的绿色 */
-        }
-
-        .contact-info img {
-            width: 120px;
-            height: auto;
-            margin: 10px;
-            border: 1px solid #ddd;
-            border-radius: 8px;
-            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s ease; /* 二维码悬停动画 */
-        }
-        .contact-info img:hover{
-            transform: scale(1.1);
-        }
-
-        footer {
-            padding: 30px 0;
-            margin-top: 60px;
-            color: white;
-            background-color: #333;
-            text-align: center;
-        }
-
-        footer p {
-            font-size: 0.9em;
-            opacity: 0.7;
-        }
-
-        .download-links a {
-            display: inline-block;
-            margin: 15px;
-            padding: 12px 25px;
-            background-color: #388E3C; /* 绿色 */
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 1em;
-            transition: background-color 0.3s ease;
-        }
-        .download-links a:hover {
-            background-color: #04aafa; /* 黄色 */
-        }
-
-        .copy-button {
-            background-color: #4CAF50;
-            color: white;
-            border: none;
-            padding: 8px 16px;
-            text-align: center;
-            text-decoration: none;
-            display: inline-block;
-            font-size: 14px;
-            margin: 4px 2px;
-            cursor: pointer;
-            border-radius: 5px;
-        }
-
-        /* 模态框样式 */
-        .modal {
-            display: none;
-            position: fixed;
-            z-index: 1;
-            left: 0;
-            top: 0;
-            width: 100%;
-            height: 100%;
-            overflow: auto;
-            background-color: rgba(0, 0, 0, 0.4);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-        /* 模态框内容 */
-        .modal-content {
-            margin: auto;
-            display: block;
-            max-width: 80%; /* 初始最大宽度 */
-            max-height: 80%; /* 初始最大高度 */
-            transition: transform 0.3s ease; /* 添加过渡效果 */
-        }
-        /* 放大后的样式 (放大 100%) */
-        .modal-content.zoomed {
-            max-width: 160%; /* 放大后的最大宽度 (80% * 2 = 160%) */
-            max-height: 160%; /* 放大后的最大高度 (80% * 2 = 160%) */
-            /* 或者使用 transform: scale(2); */
-            /* transform: scale(2); */
-        }
-        /* 关闭按钮 */
-        .close {
-            position: absolute;
-            top: 15px;
-            right: 35px;
-            color: #f1f1f1;
-            font-size: 40px;
-            font-weight: bold;
-            transition: 0.3s;
-        }
-        .close:hover,
-        .close:focus {
-            color: #bbb;
-            text-decoration: none;
-            cursor: pointer;
-        }
-
-
-
-        /* 响应式设计 */
-        @media (max-width: 768px) {
-            .container {
-                width: 95%;
-            }
-
-            header h1 {
-                font-size: 2.5em;
-            }
-
-            header p {
-                font-size: 1em;
-            }
-
-            section#main h2 {
-                font-size: 2.2em;
-            }
-
-            section#main p {
-                font-size: 1.1em;
-            }
-
-            .features {
-                grid-template-columns: 1fr; /* 垂直排列 */
-            }
-            .contact-info img{
-                width: 100px;
-            }
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090a0b">
+  <meta name="description" content="JohnsonBrain 的个人主页——专注于 Web、创意开发与数字体验设计。">
+  <link rel="canonical" href="https://johnsonbrain.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="JohnsonBrain — Creative Developer">
+  <meta property="og:description" content="把灵感写成体验。专注于 Web、创意开发与数字体验设计。">
+  <meta property="og:url" content="https://johnsonbrain.github.io/">
+  <meta name="twitter:card" content="summary">
+  <title>JohnsonBrain — Creative Developer</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+  <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
+  <a class="skip-link" href="#main">跳到主要内容</a>
 
-    <header>
-        <div class="container">
-            <h1>超级AI智能客服</h1>
-            <h1>告别漏诊焦虑，打造智慧门诊新体验！</h1>
-            <p>您的专属AI助手，7x24小时在线，让患者咨询不再等待！</p>
+  <div class="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <span class="loader-word">JOHNSON</span>
+      <span class="loader-word loader-word--accent">BRAIN</span>
+    </div>
+    <div class="loader-track"><span></span></div>
+  </div>
+
+  <div class="noise" aria-hidden="true"></div>
+  <div class="ambient-light" aria-hidden="true"></div>
+  <canvas id="motion-field" aria-hidden="true"></canvas>
+  <div class="cursor cursor--ring" aria-hidden="true"></div>
+  <div class="cursor cursor--dot" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
+    <a class="brand magnetic" href="#top" aria-label="JohnsonBrain 首页">
+      <span class="brand-mark">JB<span class="brand-dot">.</span></span>
+      <span class="brand-copy">JohnsonBrain<br><small>Creative developer</small></span>
+    </a>
+
+    <nav class="nav" aria-label="主导航">
+      <a href="#about">关于</a>
+      <a href="#focus">方向</a>
+      <a href="#contact">联系</a>
+    </nav>
+
+    <a class="status-pill magnetic" href="https://github.com/JohnsonBrain" target="_blank" rel="noreferrer">
+      <span class="status-dot"></span>
+      <span>Open to ideas</span>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6"/></svg>
+    </a>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-kicker" data-reveal>
+        <span>Creative developer</span>
+        <span class="kicker-line"></span>
+        <span>Based in China</span>
+      </div>
+
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <h1 class="hero-title" aria-label="把灵感写成体验">
+            <span class="line-mask"><span class="line-inner">把灵感</span></span>
+            <span class="line-mask"><span class="line-inner"><em>写</em>成体验<span class="title-mark">.</span></span></span>
+          </h1>
+
+          <div class="hero-bottom" data-reveal>
+            <p>在代码与设计之间，构建清晰、灵动且令人记住的数字体验。</p>
+            <div class="hero-actions">
+              <a class="button button--primary magnetic" href="https://github.com/JohnsonBrain" target="_blank" rel="noreferrer">
+                <span>浏览 GitHub</span>
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+              </a>
+              <a class="text-link" href="#about">继续探索 <span>↓</span></a>
+            </div>
+          </div>
         </div>
-    </header>
 
-    <section id="main">
-        <div class="container">
-            <h2>升级您的门诊，只需三天！</h2>
-            <p>还在为患者夜间咨询无人回复烦恼？三天完成门诊公众号AI改造，全新上线DeepSeek AI智能客服，7×24小时秒回挂号、费用、术后护理等问题！自动调取门诊专有知识库，引导客服到线下门诊，精准分诊推荐。让科技温暖每一次沟通。</p>
-
-            <div class="features">
-                <div class="feature">
-                    <h3>首年AI训练费全免</h3>
-                    <p>减轻您的初期投入负担，轻松体验AI带来的效率提升，专注于患者服务。</p>
-                </div>
-                <div class="feature">
-                    <h3>定制对话场景设计</h3>
-                    <p>根据您的门诊特点和患者需求，量身定制AI对话流程，提供个性化服务。</p>
-                </div>
-                <div class="feature">
-                    <h3>专属知识库搭建</h3>
-                    <p>打造专属的AI知识库，确保AI客服能够准确、专业地回答患者的各种问题。</p>
-                </div>
+        <div class="hero-art" data-parallax aria-hidden="true">
+          <div class="orbit-stage">
+            <div class="orbit-glow"></div>
+            <div class="orbit orbit--one"><span></span></div>
+            <div class="orbit orbit--two"><span></span></div>
+            <div class="orbit orbit--three"><span></span></div>
+            <div class="core">
+              <span class="core-index">JB / 26</span>
+              <span class="core-symbol">∞</span>
+              <span class="core-caption">Ideas in motion</span>
             </div>
-
-            <div class="contact-info">
-                <p>立即咨询，开启您的智慧门诊升级之旅！</p>
-                <p>
-                    微信咨询：
-                    <span id="wechat-id">Open-AI-Max</span>  <!-- 替换成你的微信号 -->
-                    <button class="copy-button" id="copy-wechat">复制微信号</button>
-                </p>
-                <p>电话咨询：📞<span id="phone-number">13409951383</span></p>
-                <!-- 微信二维码 -->
-                <!-- 微信二维码 -->
-                <a href="#" onclick="return false;">
-                    <img src="img/wechat.png" alt="微信二维码" id="weixin-qrcode">
-                </a>
-                <!-- 支付宝二维码 -->
-                <a href="#" onclick="return false;">
-                    <img src="img/alipay.png" alt="支付宝二维码" id="alipay-qrcode">
-                </a>
-                <!-- 弹窗 (模态框) -->
-                <div id="qrcodeModal" class="modal">
-                    <span class="close">&times;</span>
-                    <img class="modal-content" id="expandedQrcode">
-                </div>
-            </div>
-
-            <div class="download-links">
-                <a href="software.html" target="_blank">获取其他免费软件</a>
-            </div>
-
+          </div>
+          <div class="floating-label floating-label--top">
+            <span class="code-dot"></span>
+            BUILD WITH CURIOSITY
+          </div>
+          <div class="floating-label floating-label--bottom">
+            <span>SCROLL TO EXPLORE</span>
+            <span>01—04</span>
+          </div>
         </div>
+      </div>
+
+      <a class="scroll-cue" href="#about" aria-label="滚动到关于部分">
+        <span class="scroll-cue__track"><span></span></span>
+        <span>Scroll</span>
+      </a>
     </section>
 
-    <footer>
-        <div class="container">
-            <p>&copy; 2025 AI智能门诊客服定制. All rights reserved.</p>
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>DESIGN</span><i>✦</i><span>CODE</span><i>✦</i><span>MOTION</span><i>✦</i><span>CURIOSITY</span><i>✦</i>
+        <span>DESIGN</span><i>✦</i><span>CODE</span><i>✦</i><span>MOTION</span><i>✦</i><span>CURIOSITY</span><i>✦</i>
+      </div>
+    </div>
+
+    <section class="section about" id="about">
+      <div class="section-heading" data-reveal>
+        <span class="section-index">01</span>
+        <span class="section-label">About me</span>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-main" data-reveal>
+          <h2>把技术当作材料，<br>把界面当作<span>空间。</span></h2>
+          <p>我是 JohnsonBrain，一名关注 Web、创意编程与数字产品的开发者。喜欢在逻辑与直觉的交界处工作，让复杂的系统拥有自然的交互，让每一个细节都服务于体验。</p>
         </div>
-    </footer>
 
-    <script>
-        // 获取电话号码元素
-        const phoneNumberElement = document.getElementById('phone-number');
-        // 添加点击事件，复制电话号码到剪贴板
-        phoneNumberElement.addEventListener('click', () => {
-            const phoneNumber = phoneNumberElement.textContent;
-            navigator.clipboard.writeText(phoneNumber)
-                .then(() => {
-                    // 更友好的提示
-                    phoneNumberElement.textContent = '已复制！' + phoneNumber;
-                    setTimeout(() => {
-                        phoneNumberElement.textContent = phoneNumber; // 恢复原内容
-                    }, 2000); // 2秒后恢复
-                })
-                .catch(err => {
-                    console.error('复制失败：', err);
-                    alert('复制失败，请手动复制'); // 保留备用方案
-                });
-        });
-        // 获取二维码图片元素和弹窗元素
-        const weixinQrcode = document.getElementById('weixin-qrcode');
-        const alipayQrcode = document.getElementById('alipay-qrcode');
-        const modal = document.getElementById('qrcodeModal');
-        const modalImg = document.getElementById('expandedQrcode');
-        const closeBtn = document.querySelector('.close');  // Use querySelector for class
-        // 确保模态框初始状态是隐藏的
-        if (modal) {
-            modal.style.display = 'none';
-        }
-        // 点击二维码图片显示弹窗
-        if (weixinQrcode && modal && modalImg) { // Check if elements exist before adding listener
-            weixinQrcode.addEventListener('click', () => {
-                modal.style.display = 'flex'; // 使用flex，确保居中
-                modalImg.src = weixinQrcode.src;
-            });
-        }
-        if (alipayQrcode && modal && modalImg) {
-            alipayQrcode.addEventListener('click', () => {
-                modal.style.display = 'flex'; // 使用flex，确保居中
-                modalImg.src = alipayQrcode.src;
-            });
-        }
-        // 添加模态框图片点击事件，用于放大/缩小
-        if (modalImg) {
-            modalImg.addEventListener('click', () => {
-                modalImg.classList.toggle('zoomed');
-            });
-        }
-        // 点击关闭按钮关闭弹窗
-        if (closeBtn && modal) {
-            closeBtn.addEventListener('click', () => {
-                modal.style.display = 'none';
-                modalImg.classList.remove('zoomed'); // 关闭时移除放大状态
-            });
-        }
-        // 点击弹窗外部关闭弹窗
-        window.addEventListener('click', (event) => {
-            if (event.target == modal) {
-                modal.style.display = 'none';
-                modalImg.classList.remove('zoomed'); // 关闭时移除放大状态
-            }
-        });
-        // 复制微信号
-        const copyWechatButton = document.getElementById('copy-wechat');
-        const wechatIdElement = document.getElementById('wechat-id');
-        if (copyWechatButton && wechatIdElement) {  //Check if elements exist before adding listener
-            copyWechatButton.addEventListener('click', () => {
-                const wechatId = wechatIdElement.textContent;
-                navigator.clipboard.writeText(wechatId)
-                    .then(() => {
-                        alert('微信号已复制：' + wechatId + '，请到微信添加好友');
-                    })
-                    .catch(err => {
-                        console.error('复制微信号失败：', err);
-                        alert('复制微信号失败，请手动复制');
-                    });
-            });
-        }
+        <aside class="about-note" data-reveal>
+          <span class="note-label">Current mode</span>
+          <p>保持好奇<br>持续构建<br>分享所学</p>
+          <div class="live-time">
+            <span class="live-dot"></span>
+            <span>Asia / Shanghai</span>
+            <time data-clock>--:--:--</time>
+          </div>
+        </aside>
+      </div>
 
-    </script>
+      <div class="principles" data-reveal>
+        <div class="principle">
+          <span>01</span>
+          <strong>清晰胜于复杂</strong>
+          <p>先理解问题，再设计路径。</p>
+        </div>
+        <div class="principle">
+          <span>02</span>
+          <strong>细节塑造感受</strong>
+          <p>让每一次反馈都有意义。</p>
+        </div>
+        <div class="principle">
+          <span>03</span>
+          <strong>保持轻盈好奇</strong>
+          <p>持续试验，持续迭代。</p>
+        </div>
+      </div>
+    </section>
 
+    <section class="section focus" id="focus">
+      <div class="section-heading" data-reveal>
+        <span class="section-index">02</span>
+        <span class="section-label">What I explore</span>
+      </div>
 
+      <div class="focus-intro" data-reveal>
+        <h2>在技术与感知之间，<br>寻找新的<span>表达方式。</span></h2>
+        <p>从想法到原型，从代码到发布。</p>
+      </div>
+
+      <div class="focus-grid">
+        <article class="focus-card tilt-card" data-reveal>
+          <div class="card-surface">
+            <div class="card-topline"><span>01</span><span>Interface</span></div>
+            <div class="card-visual card-visual--interface" aria-hidden="true">
+              <div class="ui-window ui-window--back"></div>
+              <div class="ui-window ui-window--front">
+                <span class="ui-dot"></span><span class="ui-dot"></span><span class="ui-dot"></span>
+                <div class="ui-title"></div>
+                <div class="ui-copy"></div>
+                <div class="ui-grid"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="card-content">
+              <h3>Web 体验</h3>
+              <p>将信息架构、视觉语言与交互动效组织成清晰而流畅的完整体验。</p>
+              <div class="tag-row"><span>UI / UX</span><span>Motion</span><span>Responsive</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="focus-card tilt-card" data-reveal>
+          <div class="card-surface">
+            <div class="card-topline"><span>02</span><span>Creative code</span></div>
+            <div class="card-visual card-visual--orbit" aria-hidden="true">
+              <div class="mini-orbit mini-orbit--a"></div>
+              <div class="mini-orbit mini-orbit--b"></div>
+              <div class="mini-orbit mini-orbit--c"></div>
+              <div class="mini-core">∞</div>
+              <span class="coordinate">X 114.06 / Y 22.54</span>
+            </div>
+            <div class="card-content">
+              <h3>创意编程</h3>
+              <p>用 Canvas、CSS 与交互逻辑，让页面拥有自己的节奏、生命与性格。</p>
+              <div class="tag-row"><span>Canvas</span><span>CSS</span><span>JavaScript</span></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="focus-card tilt-card" data-reveal>
+          <div class="card-surface">
+            <div class="card-topline"><span>03</span><span>Open source</span></div>
+            <div class="card-visual card-visual--code" aria-hidden="true">
+              <div class="code-line"><span>01</span><i class="c-lime"></i><i></i><i class="c-coral"></i></div>
+              <div class="code-line"><span>02</span><i></i><i class="c-blue"></i><i></i></div>
+              <div class="code-line"><span>03</span><i class="c-coral"></i><i></i></div>
+              <div class="code-line"><span>04</span><i></i><i class="c-lime"></i><i></i><i></i></div>
+              <div class="code-line"><span>05</span><i class="c-blue"></i><i></i></div>
+              <div class="code-line"><span>06</span><i></i><i class="c-lime"></i></div>
+              <div class="code-badge">{ }</div>
+            </div>
+            <div class="card-content">
+              <h3>开源与分享</h3>
+              <p>通过公开实践记录学习过程，让作品可复用，也让知识持续流动。</p>
+              <div class="tag-row"><span>GitHub</span><span>Learning</span><span>Sharing</span></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="process" aria-label="工作方式">
+      <div class="process-label" data-reveal>
+        <span class="section-index">03</span>
+        <span class="section-label">Approach</span>
+      </div>
+      <div class="process-track" data-reveal>
+        <div class="process-step"><span>01</span><strong>感知</strong><small>Understand</small></div>
+        <div class="process-arrow">↗</div>
+        <div class="process-step"><span>02</span><strong>构建</strong><small>Prototype</small></div>
+        <div class="process-arrow">↗</div>
+        <div class="process-step"><span>03</span><strong>打磨</strong><small>Refine</small></div>
+        <div class="process-arrow">↗</div>
+        <div class="process-step"><span>04</span><strong>交付</strong><small>Ship</small></div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="section-heading section-heading--light" data-reveal>
+        <span class="section-index">04</span>
+        <span class="section-label">Say hello</span>
+      </div>
+
+      <div class="contact-inner" data-reveal>
+        <p class="contact-kicker">有一个有趣的想法？</p>
+        <h2>一起把它<br><em>做出来。</em></h2>
+        <div class="contact-actions">
+          <a class="button button--dark magnetic" href="https://github.com/JohnsonBrain" target="_blank" rel="noreferrer">
+            <span>前往 GitHub</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <button class="copy-handle magnetic" type="button" data-copy-handle>
+            <span>JohnsonBrain</span>
+            <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="2"/><path d="M4 13H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v1"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="contact-orbit" aria-hidden="true"><span>AVAILABLE FOR COLLABORATION — AVAILABLE FOR COLLABORATION — </span></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <a class="brand brand--footer" href="#top">
+        <span class="brand-mark">JB<span class="brand-dot">.</span></span>
+      </a>
+      <p>以好奇心驱动，持续创造。</p>
+    </div>
+    <div class="footer-meta">
+      <span>© <span data-year>2026</span> JohnsonBrain</span>
+      <span>Designed &amp; built with care.</span>
+    </div>
+    <a class="back-to-top" href="#top" aria-label="返回顶部"><span>↑</span></a>
+  </footer>
+
+  <div class="toast" role="status" aria-live="polite">用户名已复制</div>
+  <script src="assets/main.js"></script>
 </body>
 </html>
